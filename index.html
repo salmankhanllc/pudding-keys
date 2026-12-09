@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PuddingKeys — Custard Pudding Keyboard</title>
+<meta name="description" content="PuddingKeys is a squishy custard-pudding keyboard. Every keycap is a little pudding that jiggles when you press it. Built by Salman Khan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#5e2f08;
+    --ink-soft:#8a5a24;
+    --cream:#fffaf0;
+    --paper:#fffdf6;
+    --caramel-1:#ffdf8e;
+    --caramel-2:#f8b733;
+    --caramel-3:#eda00d;
+    --caramel-edge:#cf7d06;
+    --drizzle:#9c5410;
+    --drizzle-deep:#7c3f0e;
+    --vanilla-1:#fff6dd;
+    --vanilla-2:#ffe9b8;
+    --vanilla-edge:#e3b96a;
+    --tray:#fff3da;
+    --tray-edge:#f0d3a0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255,255,255,.75) 0 60px, transparent 61px),
+      radial-gradient(circle at 88% 8%, rgba(255,214,150,.55) 0 90px, transparent 91px),
+      radial-gradient(circle at 82% 88%, rgba(255,190,205,.45) 0 110px, transparent 111px),
+      radial-gradient(circle at 8% 92%, rgba(190,235,205,.5) 0 80px, transparent 81px),
+      linear-gradient(165deg,#fff7e8 0%,#ffeeda 42%,#ffe3d9 78%,#ffe9ef 100%);
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:22px 14px 30px;
+    overflow-x:hidden;
+  }
+  .wrap{width:100%;max-width:500px;display:flex;flex-direction:column;gap:16px}
+
+  /* ---------- notes card ---------- */
+  .notes{
+    background:var(--paper);
+    border:2px solid #f6e3bd;
+    border-radius:26px;
+    box-shadow:0 18px 34px rgba(190,120,30,.16), 0 3px 0 #f3ddb2;
+    padding:18px 18px 14px;
+  }
+  .notes-head{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+  .pudding-art{width:74px;height:62px;flex:0 0 auto;filter:drop-shadow(0 4px 5px rgba(160,90,10,.25))}
+  .pudding-art.jiggle{animation:jelly .55s ease}
+  .titles h1{
+    font-family:"Baloo 2","Nunito",ui-rounded,system-ui,sans-serif;
+    font-size:30px;line-height:1;font-weight:800;letter-spacing:.2px;color:var(--ink);
+  }
+  .titles h1 .accent{color:#e8890c}
+  .theme-pill{
+    display:inline-block;margin-top:5px;
+    font-family:"Baloo 2","Nunito",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.4px;
+    color:#fff;background:linear-gradient(180deg,#b96f16,#96500c);
+    padding:3px 11px;border-radius:999px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 2px 5px rgba(150,80,12,.35);
+  }
+  .titles p{margin-top:6px;font-size:13px;font-weight:600;color:var(--ink-soft)}
+  textarea{
+    width:100%;min-height:118px;resize:none;
+    border:2px solid #f3e2c0;border-radius:16px;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 30px, rgba(232,160,60,.10) 30px 31px),
+      #fffef9;
+    padding:12px 14px;
+    font-family:"Nunito",ui-rounded,system-ui,sans-serif;font-size:18px;font-weight:600;line-height:31px;color:var(--ink);
+    outline:none;
+    box-shadow:inset 0 2px 8px rgba(190,130,40,.10);
+    caret-color:#e8890c;
+  }
+  textarea::placeholder{color:#cfa96a;font-weight:600}
+  textarea:focus{border-color:#f0b95e}
+  .notes-bar{display:flex;align-items:center;gap:8px;margin-top:11px}
+  .count{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-right:auto}
+  .tool{
+    font-family:"Baloo 2","Nunito",sans-serif;font-weight:700;font-size:12.5px;
+    border:2px solid #f0d9a8;background:#fff8e9;color:var(--ink);
+    padding:5px 12px;border-radius:999px;cursor:pointer;
+    box-shadow:0 2px 0 #ecd3a0;
+    transition:transform .08s ease, box-shadow .08s ease, background .15s ease;
+  }
+  .tool:active{transform:translateY(2px);box-shadow:0 0 0 #ecd3a0}
+  .tool.on{background:linear-gradient(180deg,var(--caramel-1),var(--caramel-2));border-color:var(--caramel-edge)}
+
+  /* ---------- keyboard tray ---------- */
+  .tray{
+    background:linear-gradient(180deg,#fff8ea,var(--tray));
+    border:2px solid var(--tray-edge);
+    border-radius:30px;
+    padding:16px 12px 18px;
+    box-shadow:0 22px 38px rgba(190,120,30,.20), inset 0 2px 0 #ffffff, inset 0 -6px 14px rgba(230,170,80,.18);
+    display:flex;flex-direction:column;gap:10px;
+    user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  }
+  .row{display:flex;gap:7px;justify-content:center}
+  .key{
+    position:relative;
+    flex:1 1 0;min-width:0;
+    height:clamp(50px,14.5vw,62px);
+    border:none;cursor:pointer;
+    border-radius:42% 42% 46% 46% / 34% 34% 44% 44%;
+    background:
+      radial-gradient(120% 90% at 30% 12%, rgba(255,255,255,.65) 0%, rgba(255,255,255,0) 46%),
+      linear-gradient(180deg,var(--caramel-1) 0%,var(--caramel-2) 52%,var(--caramel-3) 100%);
+    box-shadow:
+      0 5px 0 var(--caramel-edge),
+      0 10px 14px rgba(170,95,10,.28),
+      inset 0 -6px 10px rgba(190,105,5,.35),
+      inset 0 3px 5px rgba(255,255,255,.55);
+    display:flex;align-items:flex-end;justify-content:center;
+    padding-bottom:9px;
+    font-family:"Baloo 2","Nunito",ui-rounded,system-ui,sans-serif;
+    font-weight:700;font-size:clamp(17px,5.2vw,22px);color:var(--ink);
+    text-shadow:0 1px 0 rgba(255,255,255,.45);
+    outline:none;
+    transform-origin:50% 100%;
+  }
+  /* caramel drizzle cap */
+  .key::before{
+    content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);
+    width:74%;height:38%;
+    background:linear-gradient(180deg,#b06a17,var(--drizzle) 70%,var(--drizzle-deep));
+    border-radius:58% 42% 55% 45% / 78% 72% 40% 38%;
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.35), inset 0 -3px 4px rgba(60,25,0,.35);
+    pointer-events:none;
+  }
+  /* glossy shine */
+  .key::after{
+    content:"";position:absolute;left:14%;top:16%;
+    width:30%;height:26%;
+    background:radial-gradient(closest-side, rgba(255,255,255,.85), rgba(255,255,255,0));
+    border-radius:50%;transform:rotate(-18deg);
+    pointer-events:none;
+  }
+  .key .label{position:relative;z-index:1;line-height:1;pointer-events:none}
+  .key.squish{animation:jelly .55s ease}
+  .key.fn{
+    background:
+      radial-gradient(120% 90% at 30% 12%, rgba(255,255,255,.8) 0%, rgba(255,255,255,0) 46%),
+      linear-gradient(180deg,var(--vanilla-1),var(--vanilla-2));
+    box-shadow:
+      0 5px 0 var(--vanilla-edge),
+      0 10px 14px rgba(170,120,40,.22),
+      inset 0 -6px 10px rgba(215,170,80,.35),
+      inset 0 3px 5px rgba(255,255,255,.7);
+    font-size:clamp(15px,4.4vw,19px);
+    align-items:center;padding-bottom:0;
+  }
+  .key.fn::before{display:none}
+  .key.fn.active{
+    background:
+      radial-gradient(120% 90% at 30% 12%, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 46%),
+      linear-gradient(180deg,var(--caramel-1),var(--caramel-2) 60%,var(--caramel-3));
+    box-shadow:
+      0 5px 0 var(--caramel-edge),
+      0 0 0 3px rgba(255,205,90,.55),
+      0 10px 16px rgba(170,95,10,.35),
+      inset 0 -6px 10px rgba(190,105,5,.35);
+  }
+  .key.space{flex:5.2 1 0;align-items:center;padding-bottom:0}
+  .key.space::before{width:38%;height:46%;top:4px}
+  .key.space .label{font-size:12px;letter-spacing:3px;font-weight:700;color:rgba(94,47,8,.78);text-transform:lowercase}
+  .key.wide{flex:1.55 1 0}
+
+  @keyframes jelly{
+    0%{transform:scale(1,1) translateY(0)}
+    18%{transform:scale(1.13,.76) translateY(5px)}
+    38%{transform:scale(.93,1.09) translateY(-2px)}
+    54%{transform:scale(1.05,.94) translateY(1px)}
+    70%{transform:scale(.98,1.03) translateY(0)}
+    85%{transform:scale(1.015,.99)}
+    100%{transform:scale(1,1) translateY(0)}
+  }
+
+  .hint{text-align:center;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+  footer{margin-top:20px;text-align:center;font-size:13px;font-weight:700;color:var(--ink-soft)}
+  footer .brand{font-family:"Baloo 2","Nunito",sans-serif;color:var(--ink)}
+  footer a{color:#d97a06;text-decoration:none;border-bottom:2px solid rgba(217,122,6,.35)}
+  footer a:hover{border-bottom-color:#d97a06}
+
+  @media (max-width:380px){
+    .titles h1{font-size:26px}
+    .pudding-art{width:62px;height:52px}
+    .tray{padding:13px 9px 15px;gap:8px}
+    .row{gap:5px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .key.squish,.pudding-art.jiggle{animation-duration:.01s}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <section class="notes" aria-label="Notes">
+      <div class="notes-head">
+        <svg class="pudding-art" id="puddingArt" viewBox="0 0 200 150" role="img" aria-label="A little custard pudding">
+          <ellipse cx="100" cy="126" rx="82" ry="13" fill="#ffffff" stroke="#f0d9b5" stroke-width="3"/>
+          <ellipse cx="100" cy="122" rx="82" ry="13" fill="#fdf3dd"/>
+          <path d="M56 52 Q56 40 68 40 L132 40 Q144 40 144 52 L149 106 Q150 120 136 120 L64 120 Q50 120 51 106 Z" fill="#f7b733"/>
+          <path d="M56 52 Q56 40 68 40 L132 40 Q144 40 144 52 L149 106 Q150 120 136 120 L64 120 Q50 120 51 106 Z" fill="url(#custardShade)"/>
+          <path d="M56 52 Q56 40 68 40 L132 40 Q144 40 144 52 L145 60 C138 66 134 56 127 62 C120 68 116 57 108 62 C101 66 96 57 88 62 C81 66 75 57 67 61 C61 64 55 60 56 52 Z" fill="#9c5410"/>
+          <ellipse cx="76" cy="84" rx="9" ry="20" fill="#ffffff" opacity=".38" transform="rotate(-8 76 84)"/>
+          <path d="M100 34 C100 24 106 16 116 12" fill="none" stroke="#5d7d2a" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="99" cy="35" r="10" fill="#e0342f"/>
+          <ellipse cx="95" cy="31" rx="3.4" ry="2.4" fill="#ff9d94" transform="rotate(-24 95 31)"/>
+          <defs>
+            <linearGradient id="custardShade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffd873"/>
+              <stop offset=".55" stop-color="#f8b733" stop-opacity=".25"/>
+              <stop offset="1" stop-color="#e07f0a" stop-opacity=".55"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="titles">
+          <h1>Pudding<span class="accent">Keys</span></h1>
+          <span class="theme-pill">CUSTARD PUDDING</span>
+          <p>Every key is a tiny pudding. Press one — it squishes.</p>
+        </div>
+      </div>
+      <textarea id="pad" placeholder="Tap the pudding keys and start typing…" readonly aria-label="Your typed text"></textarea>
+      <div class="notes-bar">
+        <span class="count" id="count">0 characters</span>
+        <button class="tool on" id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+        <button class="tool" id="copyBtn" type="button">Copy</button>
+        <button class="tool" id="clearBtn" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="tray" id="tray" aria-label="Pudding keyboard"></section>
+
+    <p class="hint">Tip: your real keyboard works too — just start typing.</p>
+  </div>
+
+  <footer>
+    <span class="brand">PuddingKeys</span> — built by Salman Khan ·
+    <a href="https://salmankhanllc.github.io/salman-khan-portfolio/" target="_blank" rel="noopener">See my portfolio</a>
+  </footer>
+
+<script>
+(function(){
+  "use strict";
+  var LAYOUT = [
+    ["Q","W","E","R","T","Y","U","I","O","P"],
+    ["A","S","D","F","G","H","J","K","L"],
+    [{k:"shift",label:"⇧",fn:true},{k:"Z"},{k:"X"},{k:"C"},{k:"V"},{k:"B"},{k:"N"},{k:"M"},{k:"back",label:"⌫",fn:true}],
+    [{k:"enter",label:"↵ Enter",fn:true,wide:true},{k:"space",label:"space",space:true},{k:".",label:"."}]
+  ];
+
+  var tray = document.getElementById("tray");
+  var pad = document.getElementById("pad");
+  var count = document.getElementById("count");
+  var art = document.getElementById("puddingArt");
+  var caps = false;
+  var text = "";
+  var keyEls = {};   // char -> element
+  var fnEls = {};    // action -> element
+
+  function makeKey(def){
+    var isObj = typeof def === "object";
+    var key = isObj ? def.k : def;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "key" + (isObj && def.fn ? " fn" : "") + (isObj && def.space ? " space" : "") + (isObj && def.wide ? " wide" : "");
+    var label = document.createElement("span");
+    label.className = "label";
+    label.textContent = isObj && def.label ? def.label : key;
+    btn.appendChild(label);
+    btn.setAttribute("aria-label", isObj && def.label ? def.label : ("Key " + key));
+    btn._key = key; btn._label = label; btn._isLetter = /^[A-Z]$/.test(key);
+    btn.addEventListener("pointerdown", function(ev){
+      ev.preventDefault();
+      press(btn);
+    });
+    if (btn._isLetter) keyEls[key] = btn; else fnEls[key] = btn;
+    return btn;
+  }
+
+  LAYOUT.forEach(function(rowDef){
+    var row = document.createElement("div");
+    row.className = "row";
+    rowDef.forEach(function(def){ row.appendChild(makeKey(def)); });
+    tray.appendChild(row);
+  });
+
+  function renderLabels(){
+    Object.keys(keyEls).forEach(function(ch){
+      var el = keyEls[ch];
+      el._label.textContent = caps ? ch : ch.toLowerCase();
+    });
+    if (fnEls.shift) fnEls.shift.classList.toggle("active", caps);
+  }
+  renderLabels();
+
+  function renderText(){
+    pad.value = text;
+    pad.scrollTop = pad.scrollHeight;
+    count.textContent = text.length + (text.length === 1 ? " character" : " characters");
+  }
+
+  /* soft pudding pop */
+  var audioCtx = null, soundOn = true;
+  function pop(kind){
+    if (!soundOn) return;
+    try{
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      var start = kind === "back" ? 340 : 500 + Math.random()*90;
+      var end = kind === "back" ? 170 : 190;
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(start, t);
+      osc.frequency.exponentialRampToValueAtTime(end, t + 0.09);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.16, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.12);
+    }catch(e){ /* sound is a bonus; stay silent on failure */ }
+  }
+
+  function jiggle(el){
+    el.classList.remove("squish");
+    void el.offsetWidth; /* restart animation */
+    el.classList.add("squish");
+  }
+  art.addEventListener("animationend", function(){ art.classList.remove("jiggle"); });
+
+  function press(el, physicalShift){
+    jiggle(el);
+    art.classList.remove("jiggle"); void art.getBoundingClientRect(); art.classList.add("jiggle");
+    var key = el._key;
+    if (el._isLetter){
+      var upper = caps !== !!physicalShift;
+      text += upper ? key : key.toLowerCase();
+      pop("key");
+    } else if (key === "back"){
+      text = text.slice(0, -1);
+      pop("back");
+    } else if (key === "enter"){
+      text += "\n";
+      pop("key");
+    } else if (key === "space"){
+      text += " ";
+      pop("key");
+    } else if (key === "shift"){
+      caps = !caps;
+      renderLabels();
+      pop("key");
+      return; /* shift changes no text */
+    } else {
+      text += key; /* punctuation keys */
+      pop("key");
+    }
+    renderText();
+  }
+
+  /* physical keyboard */
+  document.addEventListener("keydown", function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var el = null;
+    if (e.key === "Backspace") el = fnEls.back;
+    else if (e.key === "Enter") el = fnEls.enter;
+    else if (e.key === "Shift"){ if (fnEls.shift) jiggle(fnEls.shift); return; }
+    else if (e.key === " ") el = fnEls.space;
+    else if (e.key && e.key.length === 1){
+      var up = e.key.toUpperCase();
+      if (keyEls[up]) el = keyEls[up];
+      else {
+        /* punctuation keys present on the board (e.g. ".") */
+        Object.keys(fnEls).forEach(function(k){ if (k === e.key) el = fnEls[k]; });
+      }
+    }
+    if (el){
+      e.preventDefault();
+      press(el, e.shiftKey);
+    }
+  });
+
+  /* toolbar */
+  var soundBtn = document.getElementById("soundBtn");
+  soundBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? "Sound on" : "Sound off";
+    soundBtn.classList.toggle("on", soundOn);
+    soundBtn.setAttribute("aria-pressed", String(soundOn));
+    if (soundOn) pop("key");
+  });
+  var copyBtn = document.getElementById("copyBtn");
+  copyBtn.addEventListener("click", function(){
+    function done(){
+      copyBtn.textContent = "Copied!";
+      setTimeout(function(){ copyBtn.textContent = "Copy"; }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      pad.removeAttribute("readonly"); pad.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      pad.setAttribute("readonly","");
+      done();
+    }
+  });
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    text = ""; renderText(); pop("back");
+  });
+
+  renderText();
+})();
+</script>
+</body>
+</html>
